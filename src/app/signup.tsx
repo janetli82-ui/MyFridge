@@ -55,6 +55,13 @@ const Signup = () => {
       }
     }
 
+    const { error: signOutError } = await supabase.auth.signOut();//清除注册时自动创建的 Session
+
+    if (signOutError) {
+      console.log(signOutError.message);
+      return;
+    }
+
     alert("Registration successful!");
     router.replace("/login")
   };
