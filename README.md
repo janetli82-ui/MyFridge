@@ -1,56 +1,146 @@
-# Welcome to your Expo app 👋
+# MyFridge
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+A mobile application designed to help users manage food in their fridge and freezer, keep track of expiry dates, and reduce food waste.
 
-## Get started
+## Features
 
-1. Install dependencies
+- User Authentication – Sign up and log in securely.
+- Food Management – Add, edit, delete and manage food items.
+- Fridge & Freezer – Organize food by storage location.
+- Expiry Date Tracking – Keep track of food expiry dates and identify items that are expiring soon.
+- Recipe Suggestions – Explore recipes based on available food.
+- User Profile – Manage profile information and upload a profile picture.
+
+## Screenshots
+
+### Home
+![Home Screen](screenshots/home.png)
+
+### Fridge
+![Fridge Screen](screenshots/fridge.png)
+
+### Freezer
+![Freezer Screen](screenshots/freezer.png)
+
+### Recipes
+![Recipes Screen](screenshots/recipes.png)
+
+### Settings
+![Settings Screen](screenshots/setting.png)
+
+## Tech Stack
+
+- React Native
+- Expo
+- TypeScript
+- Expo Router
+- Supabase
+  - Authentication
+  - PostgreSQL Database
+  - Storage
+- AsyncStorage
+
+## Getting Started
+
+### Prerequisites
+
+- Node.js
+- npm
+- Expo Go (for testing on a mobile device)
+
+## Project Structure
+
+```text
+MyFridge/
+├── assets/                   # Images and static assets
+│   └── images/            
+├── lib/                      # Shared libraries and utilities
+│   ├─ query.ts 
+│   ├─ supabase.js
+│   ├─ useContext.ts   
+├── screenshots/              # App screenshots
+├── src/
+│   ├── app/                  # App screens and navigation
+│   │   ├── (tabs)/           # Main tab navigation
+│   │   │    ├─ _layout.tsx
+│   │   │    ├─ freezer.tsx
+│   │   │    ├─ fridge.tsx
+│   │   │    ├─ index.tsx
+│   │   │    ├─settings.tsx
+│   │   ├── _layout.tsx
+│   │   ├── +not-found.tsx
+│   │   ├── expiring.tsx
+│   │   ├── login.tsx
+│   │   └── signup.tsx
+│   ├── components/           # Reusable UI components
+│   │   ├─ Header.tsx
+│   │   ├─ ItemsCard.tsx
+│   │   ├─ Reminder.tsx
+│   │   ├─ SearchRecipes.tsx        
+│   ├── context/              # React Context and user state
+│   │   └── UserContext.tsx   
+│   └── types/                # TypeScript type definitions
+│       └── type.ts
+├── .env                      # Environment variables (not committed)
+├── .gitignore
+├── app.json
+├── package.json
+├── package-lock.json
+└── README.md
+```
+
+### Installation
+
+1. Clone the repository:
+
+   ```bash
+   git clone YOUR_REPOSITORY_URL
+   ```
+
+2. Navigate to the project folder:
+
+   ```bash
+   cd MyFridge
+   ```
+
+3. Install dependencies:
 
    ```bash
    npm install
    ```
 
-2. Start the app
+4. Configure environment variables.
 
-   ```bash
-   npx expo start
-   ```
+### Environment Variables
 
-In the output, you'll find options to open the app in a
+Create a `.env` file in the project root and add your Supabase configuration:
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
-
-```bash
-npm run reset-project
+```env
+EXPO_PUBLIC_SUPABASE_URL=https://xsbmtfftdsoqslfdxuaf.supabase.co
+EXPO_PUBLIC_SUPABASE_ANON_KEY=sb_publishable_DcV1sE2sGzA28Pp3RT7JRQ_OOrbuRAb
+EXPO_PUBLIC_API_ENDPOINT=https://www.themealdb.com/api/json/v1/1/
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+Use the exact environment variable names configured in the project.
 
-### Other setup steps
+Do not commit your `.env` file or expose private credentials.
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+### Run the Application
 
-## Learn more
+Start the Expo development server:
 
-To learn more about developing your project with Expo, look at the following resources:
+```bash
+npx expo start
+```
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+Scan the QR code with Expo Go to run the application on your mobile device.
 
-## Join the community
+## Future Improvements
 
-Join our community of developers creating universal apps.
+- Push notifications for expiry reminders.
+- Additional recipe options.
+- Multilingual support.
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+## Author
+
+Developed as a personal mobile application project.
