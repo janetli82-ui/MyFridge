@@ -49,30 +49,8 @@ export default function ItemsCard({
   const handleSaveItem = async (name: string) => {
     if (!name.trim()) return;
 
-    if (updateItem) {
-      const { data, error } = await updateFood(updateItem.id, {
-        name: name.trim(),
-        quantity: Number(quantity),
-        unit,
-        expiry_date: expiryDate || null,
-      });
-
-      if (error) {
-        console.log(error.message);
-        return;
-      }
-
-      if (data) {
-        setAddItem((prev) =>
-          prev.map((item) => item.id === updateItem.id ? data : item).sort(((a, b) => {
-            if (!a.expiry_date) return 1;
-            if (!b.expiry_date) return -1;
-
-            return a.expiry_date.localeCompare(b.expiry_date);
-          })),
-        )
-      }
-    } else {
+    if (!updateItem) {
+      //add new food
       const { data, error } = await addFood({
         name: name.trim(),
         user_id: user!.id,
@@ -88,20 +66,46 @@ export default function ItemsCard({
       }
 
       if (data) {
-        setAddItem((prev) => [...prev, data].sort(((a, b) => {
+        setAddItem((prev) =>
+          [...prev, data].sort((a, b) => {
             if (!a.expiry_date) return 1;
             if (!b.expiry_date) return -1;
 
             return a.expiry_date.localeCompare(b.expiry_date);
-          })
-        ));
+          }),
+        );
+      }
+    } else {
+      const { data, error } = await updateFood(updateItem.id, {
+        name: name.trim(),
+        quantity: Number(quantity),
+        unit,
+        expiry_date: expiryDate || null,
+      });
+
+      if (error) {
+        console.log(error.message);
+        return;
+      }
+
+      if (data) {
+        setAddItem((prev) =>
+          prev
+            .map((item) => (item.id === updateItem.id ? data : item))
+            .sort((a, b) => {
+              if (!a.expiry_date) return 1;
+              if (!b.expiry_date) return -1;
+
+              return a.expiry_date.localeCompare(b.expiry_date);
+            }),
+        );
       }
     }
     setInput("");
     setQuantity("1");
     setUnit("pcs");
     setExpiryDate("");
-    setUpdateItem(null)
+    setUpdateItem(null);
     setIsModalVisible(false);
   };
 
@@ -137,12 +141,14 @@ export default function ItemsCard({
 
         {addItem.length === 0 ? (
           <View style={styles.emptyState}>
-            <Text style={styles.emptyTitle}>Your {storageLocation} is empty</Text>
+            <Text style={styles.emptyTitle}>
+              Your {storageLocation} is empty
+            </Text>
             <Text style={styles.emptySubtitle}>Add your first item</Text>
           </View>
         ) : (
           <View style={styles.itemContainer}>
-            {addItem.map((item) => (
+            {addItem.map(item => (
               <View key={item.id} style={styles.item}>
                 <Text style={styles.name}>{item.name}</Text>
                 <Text style={styles.qty}>
@@ -165,17 +171,13 @@ export default function ItemsCard({
                 </Pressable>
               </View>
             ))}
-           
           </View>
         )}
       </ScrollView>
-      <Pressable
-        onPress={handleClick}
-        style={styles.floating}
-      >
+      <Pressable onPress={handleClick} style={styles.floating}>
         <Ionicons name="add" size={28} color="#fff" />
       </Pressable>
-     
+
       {isModalVisible && (
         <Pressable
           style={styles.overlay}
@@ -237,38 +239,38 @@ const styles = StyleSheet.create({
     borderRadius: 16,
     flex: 1,
     gap: 16,
-    margin:10,
-    marginTop:-25,
+    margin: 10,
+    marginTop: -25,
     paddingVertical: 10,
   },
   headerTitle: {
-    color: '#888', 
-    fontSize: 14,             
-    fontWeight: '700',
-    letterSpacing: 2,  
-    marginTop: 20,          
-    textAlign: 'center',      
-    textTransform: 'uppercase',
-  }, 
+    color: "#888",
+    fontSize: 14,
+    fontWeight: "700",
+    letterSpacing: 2,
+    marginTop: 20,
+    textAlign: "center",
+    textTransform: "uppercase",
+  },
   emptyState: {
-    alignItems: 'center', 
-    flex: 1,                  
-    justifyContent: 'center', 
-    paddingBottom: 80,        
+    alignItems: "center",
+    flex: 1,
+    justifyContent: "center",
+    paddingBottom: 80,
   },
   emptyTitle: {
-    color: '#FFFFFF', 
+    color: "#FFFFFF",
     fontSize: 22,
-    fontWeight: 'bold',
-    marginBottom: 8,       
-    marginTop: 16,           
+    fontWeight: "bold",
+    marginBottom: 8,
+    marginTop: 16,
   },
   emptySubtitle: {
-    color: '#888',  
+    color: "#888",
     fontSize: 15,
-    lineHeight: 22,   
-    paddingHorizontal: 40,  
-    textAlign: 'center',          
+    lineHeight: 22,
+    paddingHorizontal: 40,
+    textAlign: "center",
   },
   title: {
     color: "#fff",
@@ -301,21 +303,21 @@ const styles = StyleSheet.create({
     width: 24,
   },
   floating: {
-    alignItems: 'center',
-    backgroundColor: '#5C91D9', 
-    borderRadius: 30,  
-    bottom: 90,  
+    alignItems: "center",
+    backgroundColor: "#5C91D9",
+    borderRadius: 30,
+    bottom: 90,
     elevation: 8,
-    height: 60, 
-    justifyContent: 'center',
-    position: 'absolute', 
-    right: 60,            
-    shadowColor: '#000',
+    height: 60,
+    justifyContent: "center",
+    position: "absolute",
+    right: 60,
+    shadowColor: "#000",
     shadowOffset: { width: 0, height: 4 },
     shadowOpacity: 0.25,
-    shadowRadius: 8,   
-    width: 60,            
-    zIndex: 999, 
+    shadowRadius: 8,
+    width: 60,
+    zIndex: 999,
   },
   overlay: {
     alignItems: "center",
@@ -379,5 +381,4 @@ const styles = StyleSheet.create({
     padding: 12,
     width: "100%",
   },
-  
-})
+});

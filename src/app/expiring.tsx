@@ -45,7 +45,7 @@ const ExpiringPage = () => {
             justifyContent: "center",
           }}
         >
-        {foods.map((food) => (
+        {foods.map(food => (
           <View key={food.id} style={styles.food}>
             <Text style={styles.location}>
               {food.storage_location === "fridge" ? "Fridge" : "Freezer"}

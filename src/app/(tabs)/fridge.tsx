@@ -1,6 +1,6 @@
 import Header from '@/components/Header';
 import ItemsCard from '@/components/ItemsCard';
-import { Text, View, StyleSheet } from 'react-native';
+import { View, StyleSheet } from 'react-native';
 
 export default function FridgeScreen() {
   return (

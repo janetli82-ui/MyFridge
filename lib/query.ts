@@ -70,8 +70,6 @@ export const getExpiringFoods = async () => {
     return `${year}-${month}-${day}`;
   };
 
-  const todayDate = formatDate(today);
-
   const afterThreeDays = new Date(today);
   afterThreeDays.setDate(today.getDate() + 3);
 
