@@ -14,6 +14,7 @@ const RootNavigation = () => {
 
     <Stack.Protected guard={user !== null}>
       <Stack.Screen name="(tabs)" />
+      <Stack.Screen name="expiring" />
       </Stack.Protected>
     </Stack>
   );
