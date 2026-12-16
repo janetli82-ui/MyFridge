@@ -113,7 +113,7 @@ MyFridge/
 
 ### Environment Variables
 
-Create a `.env` file in the project root and add your Supabase configuration:
+Create a `.env` file in the project root:
 
 ```env
 EXPO_PUBLIC_SUPABASE_URL=https://xsbmtfftdsoqslfdxuaf.supabase.co
